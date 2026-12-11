@@ -97,7 +97,7 @@ public class FormThree {
         SelenideElement buttonDelete = null;
         switch (field.toLowerCase()) {
             case "email":
-                if (buttonDeleteEmailField.size() >= 1) {
+                if (!buttonDeleteEmailField.isEmpty()) {
                     buttonDelete = buttonDeleteEmailField.get(1);
                 }
                 else {

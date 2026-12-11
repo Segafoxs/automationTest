@@ -1,7 +1,6 @@
 package org.example.autoTestBrows.forms;
 
-import Utils.TestProperties;
-import generators.GeneratorData;
+import generators.GeneratorUserData;
 import io.qameta.allure.*;
 import messageError.MessageError;
 import lombok.extern.slf4j.Slf4j;
@@ -24,10 +23,10 @@ public class FormsAutoTest extends WebHook {
     private final FormOne formOne = new FormOne();
     private final FormTwo formTwo = new FormTwo();
     private final FormThree formThree = new FormThree();
-    private final String userName = GeneratorData.generateUserName();
-    private final String userEmal = GeneratorData.generateUserEmail();
-    private final String userPassword = GeneratorData.generatePassword();
-    private final String userPhone = GeneratorData.generateNumberPhone();
+    private final String userName = GeneratorUserData.generateUserName();
+    private final String userEmail = GeneratorUserData.generateUserEmail();
+    private final String userPassword = GeneratorUserData.generatePassword();
+    private final String userPhone = GeneratorUserData.generateNumberPhone();
 
 
     @Test
@@ -37,7 +36,7 @@ public class FormsAutoTest extends WebHook {
     @Epic("Регистрация")
     @Severity(BLOCKER)
     public void testFormOne(){
-        formOne.enterForms(userName, userEmal,
+        formOne.enterForms(userName, userEmail,
                 userPassword, "Russia");
     }
 
@@ -48,7 +47,7 @@ public class FormsAutoTest extends WebHook {
     @Epic("Регистрация")
     @Severity(BLOCKER)
     public void testFormTwo(){
-        formTwo.enterForm(userName, userEmal,
+        formTwo.enterForm(userName, userEmail,
                 userPassword);
     }
 
@@ -59,9 +58,9 @@ public class FormsAutoTest extends WebHook {
     @Feature("Валидация")
     @Severity(NORMAL)
     public void testFormTwoStepTwo(){
-        String noValidUserName = GeneratorData.generateRandomString(1);
-        String noValidEmail = GeneratorData.generateRandomString(1);
-        String noValidPassword = GeneratorData.generateRandomString(1);
+        String noValidUserName = GeneratorUserData.generateRandomString(1);
+        String noValidEmail = GeneratorUserData.generateRandomString(1);
+        String noValidPassword = GeneratorUserData.generateRandomString(1);
 
         formTwo.enterForm(noValidUserName, noValidEmail, noValidPassword
                 , noValidPassword + "1");
@@ -79,7 +78,7 @@ public class FormsAutoTest extends WebHook {
     @Severity(BLOCKER)
     public void testFormThree(){
         formThree.enterName(userName);
-        formThree.enterEmail(userEmal);
+        formThree.enterEmail(userEmail);
         formThree.enterPhone(userPhone);
         formThree.clickButtonSubmit();
         assertEquals("Форма успешно отправлена!", formThree.getTextMessage("successyMessage"));
@@ -98,20 +97,20 @@ public class FormsAutoTest extends WebHook {
     public void testFormThreeStepTwo(){
         int countEmailField = 2;
         int countPhoneField = 1;
-        String phone = GeneratorData.generateNumberPhone();
-        String email1 = GeneratorData.generateUserEmail();
-        String email2 = GeneratorData.generateUserEmail();
+        String phone = GeneratorUserData.generateNumberPhone();
+        String email1 = GeneratorUserData.generateUserEmail();
+        String email2 = GeneratorUserData.generateUserEmail();
 
         formThree.enterName(userName);
         formThree.clickAddButton("email", countEmailField);
-        formThree.enterEmail(userEmal, email1 , email2);
+        formThree.enterEmail(userEmail, email1 , email2);
         formThree.clickAddButton("phone", countPhoneField);
         formThree.enterPhone(userPhone, phone);
         formThree.clickButtonSubmit();
         assertEquals("Форма успешно отправлена!", formThree.getTextMessage("successyMessage"), MessageError.INVALID_MESSAGE.getMessage());
         assertEquals(String.format(formThree.getTextMessage("nameUser"), userName), formThree.getTextMessage("nameUser"), MessageError.INVALID_MESSAGE.getMessage());
         assertEquals(String.format("Email (%d): %s, %s, %s",
-                countEmailField+1, userEmal, email1, email2), formThree.getTextMessage("emailUser"), MessageError.INVALID_MESSAGE.getMessage());
+                countEmailField+1, userEmail, email1, email2), formThree.getTextMessage("emailUser"), MessageError.INVALID_MESSAGE.getMessage());
         assertEquals(String.format("Телефоны (%d): %s, %s", countPhoneField+1, userPhone, phone),
                 formThree.getTextMessage("phoneUser"));
     }
@@ -126,14 +125,14 @@ public class FormsAutoTest extends WebHook {
     public void testFormThreeStepThree() throws Exception {
         int countEmailField = 3;
         int countPhoneField = 1;
-        String email1 = GeneratorData.generateUserEmail();
-        String email2 = GeneratorData.generateUserEmail();
-        String email3 = GeneratorData.generateUserEmail();
-        String userPhone2 = GeneratorData.generateNumberPhone();
+        String email1 = GeneratorUserData.generateUserEmail();
+        String email2 = GeneratorUserData.generateUserEmail();
+        String email3 = GeneratorUserData.generateUserEmail();
+        String userPhone2 = GeneratorUserData.generateNumberPhone();
 
         formThree.enterName(userName);
         formThree.clickAddButton("email", countEmailField);
-        formThree.enterEmail(userEmal, email1, email2, email3);
+        formThree.enterEmail(userEmail, email1, email2, email3);
         formThree.clickAddButton("phone", countPhoneField);
         formThree.enterPhone(userPhone, userPhone2);
         formThree.clickButtonSubmit();

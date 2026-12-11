@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 /** Класс для генерации тестовых данных пользователя */
 @Slf4j
-public class GeneratorData {
+public class GeneratorUserData {
 
     public static String generateUserName(){
         StringBuilder userName = new StringBuilder("userAutoTest")
